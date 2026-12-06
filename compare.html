@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Direct Comparison: Binary Search Tree vs Hash Table for University Student Records">
+  <title>The Tree vs. The Jumble | BST vs. Hash Table</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/visualizer.css">
+  <style>
+    .custom-form-collapse {
+      border-top: 1px dashed var(--border);
+      padding-top: var(--space-3);
+      margin-top: var(--space-3);
+    }
+    .custom-form-toggle {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .custom-form-toggle:hover {
+      text-decoration: underline;
+    }
+    .custom-form-body {
+      display: none;
+      margin-top: var(--space-3);
+    }
+    .custom-form-body.is-open {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-3);
+      align-items: flex-end;
+    }
+    @media (max-width: 900px) {
+      .custom-form-body.is-open {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+    }
+    .hash-hint-bar {
+      margin-top: var(--space-2);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .hash-hint-bar.is-visible {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-group">
+        <div class="brand-icon">BST</div>
+        <div>
+          <span class="brand-title">UniRecord BST</span>
+          <span class="brand-badge">Academic Visualizer</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link" data-page="home">Overview</a>
+        <a href="visualizer.html" class="nav-link" data-page="visualizer">Visualizer</a>
+        <a href="compare.html" class="nav-link" data-page="compare">Compare (BST vs Hash)</a>
+        <a href="learn.html" class="nav-link" data-page="learn">Theory &amp; Viva Guide</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" aria-label="Toggle Theme">☀️</button>
+        <button id="btnHelp" class="btn btn-icon" aria-label="Help and Shortcuts">?</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container visualizer-page-layout" id="main-content">
+    <!-- Story Headline & Presets -->
+    <section class="toolbar-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3);">
+        <div>
+          <h1 style="font-size: 1.2rem; font-weight: 800;">The Neat Library (Tree) vs. The Fast Jumble (Hash Table)</h1>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-top: 2px;">
+            Run quick demos, switch between Basic BST &amp; AVL, load tricky presets, or enroll your own custom students into both structures at once.
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+          <div class="mode-toggle-group" role="radiogroup" aria-label="Tree Balancing Mode">
+            <button id="btnCompareModeBST" class="mode-toggle-btn is-active" type="button">Basic Tree</button>
+            <button id="btnCompareModeAVL" class="mode-toggle-btn" type="button">Auto-Balanced</button>
+          </div>
+          <select id="comparePresetSelect" class="form-select" style="width: auto; padding: 5px 10px; font-size: 0.82rem;" aria-label="Load Comparison Preset">
+            <option value="balanced" selected>Preset: Balanced Class (7)</option>
+            <option value="skewed">Preset: Sequential (1001–1006)</option>
+            <option value="hashCollision">Preset: Collision Nightmare (Mod 7)</option>
+          </select>
+          <button id="btnCompareRandom" class="btn btn-secondary btn-sm" type="button">🎲 Random</button>
+          <button id="btnCompareReset" class="btn btn-secondary btn-sm" type="button">↺ Reset</button>
+          <button id="btnCompareClear" class="btn btn-secondary btn-sm" type="button">🗑️ Clear</button>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+        <button id="btnCompareSorted" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #8B5CF6, var(--accent)); padding: 8px 15px; font-size: 0.9rem;">
+          📜 1. Print Graduation Roll (Ascending Order)
+        </button>
+
+        <button id="btnCompareSearch" class="btn btn-secondary btn-sm">
+          🔍 2. Search Roll 1065
+        </button>
+
+        <button id="btnCompareInsert" class="btn btn-secondary btn-sm">
+          ➕ 3. Enroll Roll 1035
+        </button>
+
+        <button id="btnCompareDelete" class="btn btn-secondary btn-sm">
+          ✕ 4. Remove Roll 1020
+        </button>
+      </div>
+
+      <!-- Collapsible Custom Entry Form (Parity with visualizer.html) -->
+      <div class="custom-form-collapse">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
+          <div id="toggleCompareCustomForm" class="custom-form-toggle">
+            <span>➕ Add / Search / Remove Custom Student (Both Sides)</span>
+            <span id="compareCustomFormIcon" style="font-size: 0.75rem;">▼</span>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--muted);">Tip: Click any student node or mailbox chip below to auto-fill their Roll No.</span>
+        </div>
+
+        <div id="compareFormBody" class="custom-form-body">
+          <div class="form-group">
+            <label for="compareInputRoll" class="form-label">Roll Number</label>
+            <input type="number" id="compareInputRoll" class="form-input" placeholder="e.g. 1035" min="1" max="9999" value="1035">
+          </div>
+
+          <div class="form-group">
+            <label for="compareInputName" class="form-label">Student Name</label>
+            <input type="text" id="compareInputName" class="form-input" placeholder="e.g. Maya Lin" value="Maya Lin">
+          </div>
+
+          <div class="form-group">
+            <label for="compareInputCourse" class="form-label">Course</label>
+            <input type="text" id="compareInputCourse" class="form-input" placeholder="e.g. CS101" value="CS101">
+          </div>
+
+          <div class="form-group">
+            <label for="compareInputMarks" class="form-label">Marks (%)</label>
+            <input type="number" id="compareInputMarks" class="form-input" placeholder="0 - 100" min="0" max="100" value="88">
+          </div>
+
+          <div class="form-group">
+            <label for="compareSelectOp" class="form-label">Action</label>
+            <select id="compareSelectOp" class="form-select">
+              <option value="insert" selected>Enroll Student</option>
+              <option value="search">Search by Roll No</option>
+              <option value="delete">Remove Student</option>
+            </select>
+          </div>
+
+          <div>
+            <button id="btnCompareExecute" class="btn btn-primary" style="width: 100%;" type="button">+ Enroll Student</button>
+          </div>
+        </div>
+
+        <div id="compareHashHint" class="hash-hint-bar" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- The "Graduation Day" Takeaway Banner -->
+    <div id="sortedComparisonBanner" class="card" style="display: none; padding: var(--space-4); border-left: 5px solid var(--accent); background: var(--surface); box-shadow: var(--shadow-sm);"></div>
+
+    <!-- Dual Split Comparison Panes -->
+    <div class="compare-grid">
+      <!-- Paradigm A: Binary Search Tree -->
+      <section class="card" aria-label="Binary Search Tree Panel">
+        <div class="card-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 700; font-size: 1rem;">📚 The Organized Bookshelf</span>
+            <span id="compareTreeModeBadge" class="badge badge-accent">Standard BST</span>
+          </div>
+          <span style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--success); font-weight: 700;">Zero Sorting Needed</span>
+        </div>
+
+        <div class="canvas-viewport" style="height: 380px; overflow: hidden;">
+          <svg id="compareSvgTree" class="tree-svg" style="width: 100%; height: 100%; min-width: 0;" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="card-body" style="border-top: 1px solid var(--border); background: var(--surface-raised);">
+          <div style="font-size: 0.9rem; font-weight: 500; min-height: 40px; color: var(--text);" id="compareNarrationBST">Ready. 7 students seated in order.</div>
+          <div style="display: flex; gap: var(--space-4); margin-top: var(--space-2); font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted);">
+            <span>Comparisons: <strong id="statBSTCmp" style="color: var(--text);">0</strong></span>
+            <span>Steps Walked: <strong id="statBSTMoves" style="color: var(--text);">0</strong></span>
+            <span>Sorted Cost: <strong style="color: var(--success);">Zero Extra Sorting</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paradigm B: Chained Hash Table -->
+      <section class="card" aria-label="Chained Hash Table Panel">
+        <div class="card-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 700; font-size: 1rem;">📮 The Fast Mailboxes (Hash Table)</span>
+            <span class="badge badge-warning">Scrambled Order</span>
+          </div>
+          <span style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--error); font-weight: 700;">Requires Dump &amp; Sort</span>
+        </div>
+
+        <div class="canvas-viewport" style="height: 380px; padding: var(--space-4);" id="compareHashContainer"></div>
+
+        <div class="card-body" style="border-top: 1px solid var(--border); background: var(--surface-raised);">
+          <div style="font-size: 0.9rem; font-weight: 500; min-height: 40px; color: var(--text);" id="compareNarrationHash">Ready. Students placed in mailboxes based on modulo 7.</div>
+          <div style="display: flex; gap: var(--space-4); margin-top: var(--space-2); font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted);">
+            <span>Slots Checked: <strong id="statHashCmp" style="color: var(--text);">0</strong></span>
+            <span>Crowded Slots: <strong id="statHashCollisions" style="color: var(--warning);">0</strong></span>
+            <span>Sorted Cost: <strong style="color: var(--error);">Must Sort All Records</strong></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Help Modal -->
+  <div id="helpModalBackdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="helpModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="helpModalTitle" style="font-size: 1.15rem; font-weight: 700;">BST vs. Hash Table Guide</h2>
+        <button class="btn btn-icon modal-close" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+          The Hash Table assigns each student to slot <code>rollNumber % 7</code>. It finds one record fast in O(1),
+          but scatters roll numbers across buckets. Use the custom student entry form to test collisions, switch to Auto-Balanced AVL mode, or click <strong>Print Graduation Roll</strong> to see why a Tree wins when sorted rosters are required!
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/comparePage.js"></script>
+</body>
+</html>

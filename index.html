@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="University Student Record Management System Visualizer - Binary Search Tree, AVL Tree, and Hash Table">
+  <title>University Student Record Management System | BST Visualizer</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/visualizer.css">
+  <style>
+    .hero-section {
+      text-align: center;
+      padding: var(--space-8) 0 var(--space-6);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--accent-light);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--border-focus);
+      margin-bottom: var(--space-3);
+    }
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: var(--space-3);
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-6);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-4);
+      margin: var(--space-6) 0;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-focus);
+    }
+    .demo-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .demo-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .demo-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: var(--space-4);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-group">
+        <div class="brand-icon">BST</div>
+        <div>
+          <span class="brand-title">UniRecord BST</span>
+          <span class="brand-badge">Academic Studio</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link" data-page="home">Overview</a>
+        <a href="visualizer.html" class="nav-link" data-page="visualizer">Visualizer</a>
+        <a href="compare.html" class="nav-link" data-page="compare">Compare (BST vs Hash)</a>
+        <a href="learn.html" class="nav-link" data-page="learn">Theory & Viva Guide</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="visualizer.html" class="btn btn-secondary btn-sm">⚡ Launch Studio</a>
+        <button id="themeToggle" class="btn btn-icon" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="hero-badge">🎓 Data Structures & Algorithms Lab Project</div>
+      <h1 class="hero-title">University Student Record Management System</h1>
+      <p class="hero-desc">
+        An interactive academic visualizer illustrating how Binary Search Trees manage student records with frequent insertions, deletions (all 3 cases), searching, and ascending roll number ordering.
+      </p>
+      <div class="hero-actions">
+        <a href="visualizer.html?preset=balanced" class="btn btn-primary" style="padding: 10px 24px; font-size: 1rem;">🚀 Launch Visualizer</a>
+        <a href="compare.html" class="btn btn-secondary" style="padding: 10px 24px; font-size: 1rem;">⚖️ Compare BST vs. Hash Table</a>
+      </div>
+    </section>
+
+    <!-- 4 Viva Examination Demonstration Cards -->
+    <section>
+      <div style="text-align: center; margin-bottom: var(--space-4);">
+        <h2 style="font-size: 1.35rem; font-weight: 700;">Examination Demonstration Scenarios</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">Direct answers to the Question 1 examination prompts, executable in 1 click.</p>
+      </div>
+
+      <div class="demo-grid">
+        <!-- Scenario 1: Standard Balanced Class & Ascending Order -->
+        <div class="demo-card">
+          <div>
+            <div class="demo-card-tag">Core Concept</div>
+            <h3 class="demo-card-title">How the Classroom Seats Students</h3>
+            <p class="demo-card-desc">
+              Watch a balanced class seat 7 students. Roll Number is the desk ID. Smaller rolls sit on the left, larger on the right. Reading left-to-right prints the graduation roll in exact order without sorting!
+            </p>
+          </div>
+          <a href="visualizer.html?preset=balanced" class="btn btn-secondary btn-sm" style="width: 100%;">Open Classroom Demo →</a>
+        </div>
+
+        <!-- Scenario 2: Sequential Skew (Degenerate List) -->
+        <div class="demo-card">
+          <div>
+            <div class="demo-card-tag">Real-World Trap</div>
+            <h3 class="demo-card-title">The Single-File Conga Line (Sequential Rolls)</h3>
+            <p class="demo-card-desc">
+              What happens when freshmen arrive in sequential order (1001, 1002, 1003...)? Every newcomer walks to the right, collapsing the tree into a slow single-file line. Learn how balancing fixes it.
+            </p>
+          </div>
+          <a href="visualizer.html?preset=skewed" class="btn btn-secondary btn-sm" style="width: 100%;">Open Conga Line Demo →</a>
+        </div>
+
+        <!-- Scenario 3: Tricky Case 3 Deletion -->
+        <div class="demo-card">
+          <div>
+            <div class="demo-card-tag">Student Dropout</div>
+            <h3 class="demo-card-title">When a Student Drops Out (Case 3)</h3>
+            <p class="demo-card-desc">
+              Carol (1050) drops out, but has students seated on both sides. Watch how the next student in line (David, 1065) smoothly steps up to take her seat without disrupting anyone else.
+            </p>
+          </div>
+          <a href="visualizer.html?preset=twoChildDelete" class="btn btn-secondary btn-sm" style="width: 100%;">Open Dropout Demo →</a>
+        </div>
+
+        <!-- Scenario 4: BST vs Hash Table Showdown -->
+        <div class="demo-card">
+          <div>
+            <div class="demo-card-tag">Direct Showdown</div>
+            <h3 class="demo-card-title">The Neat Bookshelf vs. Fast Mailboxes</h3>
+            <p class="demo-card-desc">
+              A Hash Table finds one person fast, but scrambles all order. See why printing the graduation roster requires an expensive sorting pass, proving why the Tree is the superior choice.
+            </p>
+          </div>
+          <a href="compare.html" class="btn btn-secondary btn-sm" style="width: 100%;">Open Comparison Studio →</a>
+        </div>
+
+        <!-- Scenario 5: Theory & Interactive Viva Self-Quiz -->
+        <div class="demo-card">
+          <div>
+            <div class="demo-card-tag">Exam Prep</div>
+            <h3 class="demo-card-title">Interactive Viva Practice &amp; Quiz</h3>
+            <p class="demo-card-desc">
+              Test your intuition before your viva exam with 6 multiple-choice questions, intuitive visual analogies, and instant teacher explanations.
+            </p>
+          </div>
+          <a href="learn.html" class="btn btn-secondary btn-sm" style="width: 100%;">Practice Viva Questions →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initTheme } from './js/ui/theme.js';
+    import { setupNavigation } from './js/ui/nav.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupNavigation('home');
+      initTheme(document.getElementById('themeToggle'));
+    });
+  </script>
+</body>
+</html>

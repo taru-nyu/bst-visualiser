@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic Theory, Visual Diagrams, Algorithmic Proofs, and Viva Questions for University Student Record BST">
+  <title>Theory, Diagrams & Viva Guide | University Student Record System</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/visualizer.css">
+  <style>
+    .learn-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding: var(--space-6) 0 var(--space-8);
+    }
+    @media (min-width: 1024px) {
+      .learn-layout {
+        grid-template-columns: 240px 1fr;
+        align-items: start;
+      }
+    }
+    .toc-sticky {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: var(--space-3);
+    }
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-link {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: block;
+      padding: 5px 10px;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .toc-link:hover {
+      color: var(--text);
+      background: var(--surface-raised);
+      text-decoration: none;
+    }
+    .toc-link.active {
+      color: var(--border-focus);
+      font-weight: 700;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+    }
+    .learn-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+    .learn-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 90px;
+    }
+    .learn-section h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-3);
+    }
+    .learn-section p, .learn-section li {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .learn-section ul, .learn-section ol {
+      margin-left: var(--space-5);
+      margin-top: var(--space-2);
+      margin-bottom: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .code-block-wrapper {
+      position: relative;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .code-block-wrapper pre {
+      margin: 0;
+    }
+    .btn-copy-code {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+    }
+    .diagram-box {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: var(--space-3);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-2);
+      overflow: hidden;
+      background: var(--surface-raised);
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-3) var(--space-4);
+      background: var(--surface-raised);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition-fast);
+    }
+    .accordion-trigger:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .accordion-panel {
+      padding: var(--space-4);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      line-height: 1.65;
+      display: none;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .accordion-item.is-open .accordion-panel {
+      display: block;
+    }
+    .accordion-item.is-open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    /* Quiz Styling */
+    .quiz-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    .quiz-question {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: var(--space-3);
+      color: var(--text);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-option {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition-fast);
+      color: var(--text-secondary);
+    }
+    .quiz-option:hover {
+      border-color: var(--border-focus);
+      color: var(--text);
+    }
+    .quiz-option.is-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: var(--success) !important;
+      font-weight: 700;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg) !important;
+      border-color: var(--error) !important;
+      color: var(--error) !important;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .quiz-card.answered .quiz-feedback {
+      display: block;
+    }
+    .feedback-correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .feedback-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-group">
+        <div class="brand-icon">BST</div>
+        <div>
+          <span class="brand-title">UniRecord BST</span>
+          <span class="brand-badge">Academic Studio</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link" data-page="home">Overview</a>
+        <a href="visualizer.html" class="nav-link" data-page="visualizer">Visualizer</a>
+        <a href="compare.html" class="nav-link" data-page="compare">Compare (BST vs Hash)</a>
+        <a href="learn.html" class="nav-link" data-page="learn">Theory & Viva Guide</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container learn-layout" id="main-content">
+    <!-- Sticky Table of Contents -->
+    <nav class="toc-sticky" aria-label="Table of Contents">
+      <div class="toc-title">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#node-anatomy" class="toc-link active">1. Node Anatomy</a></li>
+        <li><a href="#search-insert" class="toc-link">2. Search & Insertion</a></li>
+        <li><a href="#three-case-deletion" class="toc-link">3. 3-Case Deletion</a></li>
+        <li><a href="#inorder-proof" class="toc-link">4. In-Order Proof</a></li>
+        <li><a href="#degenerate-skew" class="toc-link">5. Skewed Tree Flaw</a></li>
+        <li><a href="#avl-rotations" class="toc-link">6. AVL Rotations</a></li>
+        <li><a href="#bst-vs-hash" class="toc-link">7. BST vs Hash Table</a></li>
+        <li><a href="#viva-quiz" class="toc-link">8. Viva Self-Quiz</a></li>
+        <li><a href="#viva-bank" class="toc-link">9. Viva Question Bank</a></li>
+      </ul>
+    </nav>
+
+    <!-- Learning Content -->
+    <div class="learn-content">
+      <!-- 1. Node Anatomy & Memory Layout -->
+      <article id="node-anatomy" class="learn-section">
+        <h2>
+          <span>1. Student Record Node Architecture</span>
+          <a href="visualizer.html?preset=balanced" class="btn btn-secondary btn-sm">Try in Visualizer &rarr;</a>
+        </h2>
+        <p>
+          In a university student record management system, every node in the Binary Search Tree stores a <strong>unique primary search key</strong> (the integer <code>rollNumber</code>) together with associated <strong>satellite payload data</strong> (name, course, marks, and GPA) and structural tree pointers.
+        </p>
+
+        <!-- Visual Diagram: Node Anatomy SVG -->
+        <div class="diagram-box">
+          <svg width="480" height="180" viewBox="0 0 480 180" style="max-width: 100%;">
+            <!-- Outer Node Box -->
+            <rect x="20" y="20" width="440" height="140" rx="10" fill="var(--surface)" stroke="var(--border-focus)" stroke-width="2"/>
+            <!-- Header: Key & Balance Metric -->
+            <rect x="20" y="20" width="440" height="40" rx="10" fill="var(--accent-light)"/>
+            <text x="35" y="45" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">KEY: rollNumber = 1050 (Primary Key)</text>
+            <text x="445" y="45" font-family="var(--font-mono)" font-size="12" text-anchor="end" fill="var(--border-focus)">Height: 2 | BF: 0</text>
+            <!-- Payload Section -->
+            <text x="35" y="85" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Student Name: Carol Davis</text>
+            <text x="35" y="105" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">Course: CS101 | Marks: 92.0% | GPA: 3.68 (Grade: A+)</text>
+            <!-- Pointers Bottom Strip -->
+            <line x1="20" y1="120" x2="460" y2="120" stroke="var(--border)" stroke-width="1"/>
+            <text x="60" y="142" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">↙ left: Node(1020)</text>
+            <text x="240" y="142" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--muted)">parent: NULL</text>
+            <text x="420" y="142" font-family="var(--font-mono)" font-size="11" text-anchor="end" fill="var(--text-secondary)">↘ right: Node(1080)</text>
+          </svg>
+          <div class="diagram-caption">Figure 1.1: Internal Structural Layout of a University Student Record BST Node</div>
+        </div>
+
+        <p><strong>BST Ordering Invariants:</strong></p>
+        <ul>
+          <li><strong>Left Subtree</strong>: Every node <em>v</em> in the left subtree satisfies <code>rollNumber(v) &lt; rollNumber(u)</code>.</li>
+          <li><strong>Right Subtree</strong>: Every node <em>w</em> in the right subtree satisfies <code>rollNumber(w) &gt; rollNumber(u)</code>.</li>
+          <li><strong>Uniqueness</strong>: No two students can hold identical roll numbers in the active registry.</li>
+        </ul>
+      </article>
+
+      <!-- 2. Search & Insertion Algorithms -->
+      <article id="search-insert" class="learn-section">
+        <h2>
+          <span>2. Search and Insertion Mechanics</span>
+          <a href="visualizer.html" class="btn btn-secondary btn-sm">Interactive Tracing &rarr;</a>
+        </h2>
+        <p>
+          Both searching and insertion exploit the binary decision property at each node, eliminating half of the remaining subtrees at every step in a balanced tree.
+        </p>
+
+        <div class="code-block-wrapper">
+          <button class="btn btn-secondary btn-sm btn-copy-code" data-code-id="code-insert">Copy</button>
+          <pre id="code-insert">
+1  Algorithm TreeInsert(T, newRecord):
+2    if T.root == NULL:
+3      T.root = AllocateNode(newRecord); return
+4    curr = T.root; parent = NULL
+5    while curr != NULL:
+6      parent = curr
+7      if newRecord.rollNumber == curr.rollNumber:
+8        curr.payload = newRecord; return // Duplicate key: update in place
+9      else if newRecord.rollNumber &lt; curr.rollNumber:
+10       curr = curr.left
+11     else:
+12       curr = curr.right
+13   newNode = AllocateNode(newRecord); newNode.parent = parent
+14   if newRecord.rollNumber &lt; parent.rollNumber: parent.left = newNode
+15   else: parent.right = newNode
+16   updateAncestorsHeight(parent)
+          </pre>
+        </div>
+        <p><strong>Complexity:</strong> $O(H)$ time where $H$ is the tree height. In a balanced tree, $H = \Theta(\log N)$. In a degenerate tree, $H = \Theta(N)$.</p>
+      </article>
+
+      <!-- 3. 3-Case Deletion Visual Diagrams -->
+      <article id="three-case-deletion" class="learn-section">
+        <h2>
+          <span>3. The Three Cases of Student Deletion</span>
+          <a href="visualizer.html?preset=twoChildDelete" class="btn btn-secondary btn-sm">Try Case 3 in Visualizer &rarr;</a>
+        </h2>
+        <p>
+          When a student leaves or drops out of university, removing them from the tree requires keeping the whole classroom in order. Think of it like managing seating assignments:
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4);">
+          <div style="background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3);">
+            <strong style="color: var(--text);">Case 1: No Dependents (Leaf)</strong>
+            <p style="font-size: 0.85rem; margin-top: 4px; color: var(--muted); line-height: 1.4;">
+              A student at the end of a row with no one seated behind them leaves. We simply remove their desk and set the link to empty.
+            </p>
+          </div>
+          <div style="background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3);">
+            <strong style="color: var(--text);">Case 2: One Dependent (1 Child)</strong>
+            <p style="font-size: 0.85rem; margin-top: 4px; color: var(--muted); line-height: 1.4;">
+              A student leaves, but has one junior seated behind them. We connect the parent desk directly to the junior, bypassing the empty seat.
+            </p>
+          </div>
+          <div style="background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3);">
+            <strong style="color: var(--accent);">Case 3: Two Dependents (The Successor Swap)</strong>
+            <p style="font-size: 0.85rem; margin-top: 4px; color: var(--muted); line-height: 1.4;">
+              A student with learners on BOTH sides leaves! We cannot delete their desk directly or the room splits. We promote the next closest student in line to take their seat!
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Diagram: 3 Cases of Deletion SVG -->
+        <div class="diagram-box">
+          <svg width="680" height="220" viewBox="0 0 680 220" style="max-width: 100%;">
+            <!-- Case 1: Leaf -->
+            <g transform="translate(10, 10)">
+              <rect x="0" y="0" width="200" height="200" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="100" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">CASE 1: LEAF (0 Children)</text>
+              <circle cx="100" cy="65" r="18" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <text x="100" y="70" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--text)">Parent</text>
+              <line x1="100" y1="83" x2="100" y2="120" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3"/>
+              <circle cx="100" cy="138" r="18" fill="var(--node-target-bg)" stroke="var(--error)" stroke-width="2"/>
+              <text x="100" y="142" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle" fill="var(--error)">1010</text>
+              <text x="100" y="180" font-size="11" text-anchor="middle" fill="var(--muted)">Action: Unlink link to NULL</text>
+            </g>
+
+            <!-- Case 2: One Child -->
+            <g transform="translate(240, 10)">
+              <rect x="0" y="0" width="200" height="200" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="100" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">CASE 2: 1 CHILD</text>
+              <circle cx="100" cy="55" r="16" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <text x="100" y="59" font-family="var(--font-mono)" font-size="10" text-anchor="middle" fill="var(--text)">Parent</text>
+              <!-- Target -->
+              <circle cx="70" cy="110" r="16" fill="var(--node-target-bg)" stroke="var(--error)" stroke-width="2"/>
+              <text x="70" y="114" font-family="var(--font-mono)" font-size="10" font-weight="700" text-anchor="middle" fill="var(--error)">Target</text>
+              <!-- Single Child -->
+              <circle cx="50" cy="165" r="16" fill="var(--node-match-bg)" stroke="var(--success)" stroke-width="2"/>
+              <text x="50" y="169" font-family="var(--font-mono)" font-size="10" font-weight="700" text-anchor="middle" fill="var(--success)">Child</text>
+              <!-- Splice bypass arrow -->
+              <path d="M 88 65 Q 120 110, 66 160" fill="none" stroke="var(--success)" stroke-width="2" marker-end="url(#arrow)"/>
+              <text x="100" y="195" font-size="11" text-anchor="middle" fill="var(--muted)">Action: Splice Parent to Child</text>
+            </g>
+
+            <!-- Case 3: Two Children -->
+            <g transform="translate(470, 10)">
+              <rect x="0" y="0" width="200" height="200" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="100" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">CASE 3: 2 CHILDREN</text>
+              <!-- Target 1050 -->
+              <circle cx="100" cy="65" r="18" fill="var(--node-target-bg)" stroke="var(--error)" stroke-width="2"/>
+              <text x="100" y="69" font-family="var(--font-mono)" font-size="10" font-weight="700" text-anchor="middle" fill="var(--error)">1050</text>
+              <!-- Left and Right branches -->
+              <line x1="86" y1="77" x2="60" y2="105" stroke="var(--border)" stroke-width="1.5"/>
+              <line x1="114" y1="77" x2="140" y2="105" stroke="var(--border)" stroke-width="1.5"/>
+              <circle cx="55" cy="115" r="14" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <circle cx="145" cy="115" r="14" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <!-- In-order Successor 1065 -->
+              <line x1="135" y1="126" x2="115" y2="152" stroke="var(--border-focus)" stroke-width="2"/>
+              <circle cx="110" cy="160" r="16" fill="var(--node-successor-bg)" stroke="var(--node-successor-border)" stroke-width="2"/>
+              <text x="110" y="164" font-family="var(--font-mono)" font-size="10" font-weight="700" text-anchor="middle" fill="var(--node-successor-border)">1065★</text>
+              <!-- Swap curve -->
+              <path d="M 125 150 Q 150 100, 120 70" fill="none" stroke="var(--node-successor-border)" stroke-width="2" stroke-dasharray="3,3"/>
+              <text x="100" y="195" font-size="11" text-anchor="middle" fill="var(--muted)">1. Swap Data  2. Delete Succ</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 1.2: Exhaustive Case Breakdown of BST Node Deletion</div>
+        </div>
+
+        <ol>
+          <li><strong>Case 1 (Leaf Node, 0 Children)</strong>: Unlink directly. The parent's pointer to the node is set to <code>NULL</code>.</li>
+          <li><strong>Case 2 (Single Child, 1 Child)</strong>: Bypass the target node. Repoint the parent pointer directly to the single child.</li>
+          <li><strong>Case 3 (Two Children, 2 Children)</strong>: 
+            Locate the <strong>In-Order Successor</strong> (the minimum node in the right subtree: leftmost node of <code>node.right</code>). 
+            Copy the successor's roll number and satellite data into the target node. 
+            Then delete the original successor node from the right subtree. Because the successor is the minimum in its subtree, it is guaranteed to have at most one child, simplifying its deletion strictly to Case 1 or Case 2!
+          </li>
+        </ol>
+      </article>
+
+      <!-- 4. In-Order Proof -->
+      <article id="inorder-proof" class="learn-section">
+        <h2>
+          <span>4. Ascending Order Traversal (The Graduation Roll)</span>
+          <a href="visualizer.html" class="btn btn-secondary btn-sm">Watch In-Order Stream &rarr;</a>
+        </h2>
+
+        <!-- Teacher's Intuition Box -->
+        <div style="background: var(--surface-raised); border-left: 4px solid var(--accent); padding: var(--space-4); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: var(--space-4);">
+          <strong style="color: var(--accent); display: block; margin-bottom: 4px; font-size: 0.95rem;">Teacher's Intuition: The Chronological Bookshelf</strong>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-secondary);">
+            Imagine a library shelf where every book smaller than the current one sits on the <strong>lower-left shelf</strong>, and every book with a higher roll sits on the <strong>upper-right shelf</strong>. 
+            If you systematically pick up everything on the lower shelf first (<strong>Left</strong>), then take the current book (<strong>Root</strong>), and finally explore the higher shelf (<strong>Right</strong>), 
+            you will physically read every single student in <em>perfect ascending order</em> without ever needing a sorting algorithm!
+          </p>
+        </div>
+
+        <p>
+          In a Binary Search Tree, this natural ordering is called <strong>In-Order Traversal ($\text{Left} \rightarrow \text{Root} \rightarrow \text{Right}$)</strong>. It fulfills the university registrar's requirement for printing student rosters in ascending order of roll number in linear $\Theta(N)$ time.
+        </p>
+
+        <p><strong>Formal Mathematical Induction Proof:</strong></p>
+        <ul>
+          <li><strong>Base Case</strong>: An empty tree or a single-node tree trivially prints in sorted order.</li>
+          <li><strong>Inductive Hypothesis</strong>: Assume In-Order traversal visits keys in strictly ascending order for all subtrees of size $&lt; k$.</li>
+          <li><strong>Inductive Step</strong>: For a tree $T$ of size $k$ with root $u$, left subtree $T_L$, and right subtree $T_R$:
+            $$\forall x \in T_L, \; x &lt; \text{roll}(u) \quad \text{and} \quad \forall y \in T_R, \; \text{roll}(u) &lt; y$$
+            The traversal order is:
+            $$\text{Seq}(T) = \text{Seq}(T_L) \circ [\text{roll}(u)] \circ \text{Seq}(T_R)$$
+            By the inductive hypothesis, $\text{Seq}(T_L)$ is sorted, $\text{Seq}(T_R)$ is sorted, and every element of $T_L &lt; \text{roll}(u) &lt;$ every element of $T_R$. Thus, $\text{Seq}(T)$ is strictly monotonically ascending. $\blacksquare$
+          </li>
+          <li><strong>Time Complexity</strong>: Visits each student node exactly once $\implies \mathbf{\Theta(N)}$ linear time. No auxiliary sorting required.</li>
+        </ul>
+      </article>
+
+      <!-- 5. Skewed Tree Flaw -->
+      <article id="degenerate-skew" class="learn-section">
+        <h2>
+          <span>5. The Sequential Skew Flaw (Degenerate Tree)</span>
+          <a href="visualizer.html?preset=skewed" class="btn btn-secondary btn-sm">Test Skew Preset &rarr;</a>
+        </h2>
+
+        <!-- Real-World Classroom Analogy Box -->
+        <div style="background: var(--surface-raised); border-left: 4px solid var(--error); padding: var(--space-4); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: var(--space-4);">
+          <strong style="color: var(--error); display: block; margin-bottom: 4px; font-size: 0.95rem;">Real-World Classroom Analogy: The 100-Student Conga Line</strong>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-secondary);">
+            In real colleges, roll numbers are given out sequentially: <code>1001, 1002, 1003, 1004...</code>. 
+            If you put them into a plain BST, every newcomer has a bigger roll than the last, so they always stand on the right. 
+            Instead of a bushy, balanced tree, your classroom turns into a <strong>straight single-file conga line</strong>! 
+            To look up student #100, you have to walk past all 99 people. The tree's lightning-fast $O(\log N)$ search collapses into an ordinary, sluggish $O(N)$ linear walk.
+          </p>
+        </div>
+
+        <p>
+          This is the primary vulnerability of naive Binary Search Trees in student administration systems:
+        </p>
+
+        <!-- Diagram: Degenerate Tree vs Balanced Tree -->
+        <div class="diagram-box">
+          <svg width="600" height="200" viewBox="0 0 600 200" style="max-width: 100%;">
+            <!-- Left: Degenerate List -->
+            <g transform="translate(40, 20)">
+              <text x="60" y="0" font-size="12" font-weight="700" fill="var(--error)">UNBALANCED SKEWED BST (H = N)</text>
+              <rect x="0" y="15" width="70" height="24" rx="4" fill="var(--node-target-bg)" stroke="var(--error)"/>
+              <text x="35" y="31" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--error)">1001</text>
+              <line x1="35" y1="39" x2="55" y2="55" stroke="var(--error)" stroke-width="1.5"/>
+              
+              <rect x="40" y="55" width="70" height="24" rx="4" fill="var(--node-target-bg)" stroke="var(--error)"/>
+              <text x="75" y="71" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--error)">1002</text>
+              <line x1="75" y1="79" x2="95" y2="95" stroke="var(--error)" stroke-width="1.5"/>
+
+              <rect x="80" y="95" width="70" height="24" rx="4" fill="var(--node-target-bg)" stroke="var(--error)"/>
+              <text x="115" y="111" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--error)">1003</text>
+              <line x1="115" y1="119" x2="135" y2="135" stroke="var(--error)" stroke-width="1.5"/>
+
+              <rect x="120" y="135" width="70" height="24" rx="4" fill="var(--node-target-bg)" stroke="var(--error)"/>
+              <text x="155" y="151" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--error)">1004...</text>
+              <text x="80" y="175" font-size="11" fill="var(--muted)">Search degrades to O(N) linear scan</text>
+            </g>
+
+            <!-- Right: Balanced AVL Tree -->
+            <g transform="translate(360, 20)">
+              <text x="80" y="0" font-size="12" font-weight="700" fill="var(--success)">BALANCED AVL TREE (H = log₂ N)</text>
+              <!-- Root 1002 -->
+              <rect x="65" y="25" width="70" height="26" rx="4" fill="var(--node-match-bg)" stroke="var(--success)"/>
+              <text x="100" y="42" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle" fill="var(--success)">1002</text>
+              <!-- Left 1001 -->
+              <line x1="80" y1="51" x2="40" y2="85" stroke="var(--success)" stroke-width="1.5"/>
+              <rect x="10" y="85" width="60" height="24" rx="4" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <text x="40" y="101" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--text)">1001</text>
+              <!-- Right 1003 -->
+              <line x1="120" y1="51" x2="160" y2="85" stroke="var(--success)" stroke-width="1.5"/>
+              <rect x="130" y="85" width="60" height="24" rx="4" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <text x="160" y="101" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--text)">1003</text>
+              <!-- Child 1004 -->
+              <line x1="170" y1="109" x2="185" y2="135" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="160" y="135" width="60" height="24" rx="4" fill="var(--surface-raised)" stroke="var(--border)"/>
+              <text x="190" y="151" font-family="var(--font-mono)" font-size="11" text-anchor="middle" fill="var(--text)">1004</text>
+              <text x="100" y="175" font-size="11" text-anchor="middle" fill="var(--muted)">Rotations guarantee H = O(log N)</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 1.3: Comparison of Sequential Degenerate Linked List vs. Balanced AVL Tree</div>
+        </div>
+
+        <p>
+          When keys are inserted sequentially into an unaugmented BST, every new node lands as the right child of the previous leaf. The tree collapses into a <strong>singly linked list</strong> of height $H = N$. All time complexities collapse from $O(\log N)$ to $O(N)$.
+        </p>
+      </article>
+
+      <!-- 6. AVL Rotations -->
+      <article id="avl-rotations" class="learn-section">
+        <h2>
+          <span>6. Self-Balancing AVL Trees & The 4 Rotations</span>
+          <a href="visualizer.html?preset=avlDoubleRotation" class="btn btn-secondary btn-sm">Watch Rotations &rarr;</a>
+        </h2>
+
+        <!-- Teacher's Intuition Box -->
+        <div style="background: var(--surface-raised); border-left: 4px solid var(--success); padding: var(--space-4); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: var(--space-4);">
+          <strong style="color: var(--success); display: block; margin-bottom: 4px; font-size: 0.95rem;">Teacher's Intuition: The Playground Seesaw Principle</strong>
+          <p style="font-size: 0.9rem; margin: 0; line-height: 1.5; color: var(--text-secondary);">
+            Imagine three students (e.g. 1001, 1002, 1003) sitting on the same side of a playground seesaw. The beam tilts heavily to one side ($|\text{Balance Factor}| \ge 2$). 
+            An AVL tree fixes this in one swift move: it takes the <strong>middle student</strong> (1002) and promotes them to the center pivot! 
+            Now student 1001 sits on the left and 1003 sits on the right. The seesaw is perfectly level, the tree height drops, and no records are lost.
+          </p>
+        </div>
+
+        <p>
+          An AVL tree preserves logarithmic height by calculating the Balance Factor for each node:
+          $$\text{BF}(u) = \text{Height}(u.\text{left}) - \text{Height}(u.\text{right})$$
+          Whenever an insertion causes $|\text{BF}(u)| \ge 2$, it executes one of four local constant-time rotations:
+        </p>
+
+        <!-- Diagram: 4 Rotations SVG -->
+        <div class="diagram-box">
+          <svg width="680" height="180" viewBox="0 0 680 180" style="max-width: 100%;">
+            <!-- Single Right Rotation (LL) -->
+            <g transform="translate(10, 10)">
+              <rect x="0" y="0" width="310" height="160" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="155" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">1. LEFT-LEFT (LL) &rarr; RIGHT ROTATION</text>
+              <text x="60" y="65" font-family="var(--font-mono)" font-size="11" fill="var(--error)">z (BF=+2)</text>
+              <text x="35" y="105" font-family="var(--font-mono)" font-size="11" fill="var(--text)">y</text>
+              <text x="15" y="145" font-family="var(--font-mono)" font-size="11" fill="var(--text)">x</text>
+              <path d="M 110 90 L 160 90" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+              <text x="135" y="80" font-size="10" text-anchor="middle" fill="var(--accent)">Rotate Right</text>
+              <!-- Rotated -->
+              <text x="235" y="65" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--success)">y (Root)</text>
+              <text x="195" y="115" font-family="var(--font-mono)" font-size="11" fill="var(--text)">x</text>
+              <text x="275" y="115" font-family="var(--font-mono)" font-size="11" fill="var(--text)">z</text>
+            </g>
+
+            <!-- Single Left Rotation (RR) -->
+            <g transform="translate(350, 10)">
+              <rect x="0" y="0" width="310" height="160" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="155" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text)">2. RIGHT-RIGHT (RR) &rarr; LEFT ROTATION</text>
+              <text x="35" y="65" font-family="var(--font-mono)" font-size="11" fill="var(--error)">z (BF=-2)</text>
+              <text x="65" y="105" font-family="var(--font-mono)" font-size="11" fill="var(--text)">y</text>
+              <text x="95" y="145" font-family="var(--font-mono)" font-size="11" fill="var(--text)">x</text>
+              <path d="M 130 90 L 180 90" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+              <text x="155" y="80" font-size="10" text-anchor="middle" fill="var(--accent)">Rotate Left</text>
+              <!-- Rotated -->
+              <text x="235" y="65" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--success)">y (Root)</text>
+              <text x="205" y="115" font-family="var(--font-mono)" font-size="11" fill="var(--text)">z</text>
+              <text x="265" y="115" font-family="var(--font-mono)" font-size="11" fill="var(--text)">x</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 1.4: Single Rotations in AVL Self-Balancing Trees</div>
+        </div>
+
+        <ul>
+          <li><strong>Left-Left (LL)</strong>: Tree tilts left-heavy ($\text{BF} \ge +2$) because of a student added to the left child's left $\implies$ <strong>Single Right Rotation</strong>.</li>
+          <li><strong>Right-Right (RR)</strong>: Tree tilts right-heavy ($\text{BF} \le -2$) because of a student added to the right child's right $\implies$ <strong>Single Left Rotation</strong>.</li>
+          <li><strong>Left-Right (LR)</strong>: Zig-zag shape on the left $\implies$ <strong>Left Rotation on child, then Right Rotation on grandparent</strong>.</li>
+          <li><strong>Right-Left (RL)</strong>: Zig-zag shape on the right $\implies$ <strong>Right Rotation on child, then Left Rotation on grandparent</strong>.</li>
+        </ul>
+      </article>
+
+      <!-- 7. BST vs Hash Table -->
+      <article id="bst-vs-hash" class="learn-section">
+        <h2>
+          <span>7. BST vs. Hash Table Comparison</span>
+          <a href="compare.html" class="btn btn-secondary btn-sm">Launch Comparison Studio &rarr;</a>
+        </h2>
+
+        <!-- Visual Comparison Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4);">
+          <div style="background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4);">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">📚</span>
+              <strong style="color: var(--text); font-size: 1rem;">The Binary Search Tree (Neat Library)</strong>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+              Every record stays naturally organized in alphabetical and numeric sequence. Looking up a student takes a few gentle comparisons (<em>O(log N)</em>). 
+              <strong>Huge Advantage:</strong> When the Dean asks for the graduation roll in ascending order, you just read straight across the shelf (<em>&Theta;(N)</em>) with <em>zero extra work</em>.
+            </p>
+          </div>
+
+          <div style="background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4);">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">📮</span>
+              <strong style="color: var(--text); font-size: 1rem;">The Hash Table (Fast Mailbox Jumble)</strong>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+              Records are scattered across random mailbox slots using a hash calculation. Looking up one student is blistering fast (<em>O(1)</em>). 
+              <strong>Critical Flaw:</strong> If the Dean asks for the ascending graduation roster, you must dump all <em>N</em> records onto the floor and run a slow <em>O(N log N)</em> sorting pass!
+            </p>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto; margin-top: var(--space-3);">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); background: var(--surface-raised);">
+                <th style="padding: 10px 14px;">Academic Criterion</th>
+                <th style="padding: 10px 14px;">Binary Search Tree</th>
+                <th style="padding: 10px 14px;">Chained Hash Table</th>
+                <th style="padding: 10px 14px;">University System Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 10px 14px; font-weight: 600;">Single Student Lookup</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono);">O(log N) avg</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono); color: var(--success);">O(1) expected</td>
+                <td style="padding: 10px 14px; color: var(--success); font-weight: 600;">Hash Table (Slightly faster)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 10px 14px; font-weight: 600;">Ascending Order Display (Mandatory Requirement)</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono); color: var(--success); font-weight: 700;">Θ(N) Native In-Order</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono); color: var(--error);">O(N log N) Secondary Sort</td>
+                <td style="padding: 10px 14px; color: var(--success); font-weight: 600;">BST (Decisive Winner)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 10px 14px; font-weight: 600;">Range Filtering (e.g. Rolls 1020–1080)</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono); color: var(--success);">O(log N + K) Pruned</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono); color: var(--error);">O(N) Full Table Scan</td>
+                <td style="padding: 10px 14px; color: var(--success); font-weight: 600;">BST</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 14px; font-weight: 600;">Memory Overhead</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono);">2 Pointers per node</td>
+                <td style="padding: 10px 14px; font-family: var(--font-mono);">Bucket array + chaining pointers</td>
+                <td style="padding: 10px 14px;">BST (Predictable footprint)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 8. Interactive Viva Self-Quiz -->
+      <article id="viva-quiz" class="learn-section">
+        <h2>
+          <span>8. Interactive Viva Practice Quiz</span>
+          <span id="quiz-score-badge" class="badge badge-accent">Score: 0 / 0</span>
+        </h2>
+        <p>Test your intuition before your university practical viva exam. Click an answer for immediate scoring and plain-English explanations.</p>
+
+        <!-- Quiz Question 1 -->
+        <div class="quiz-card">
+          <div class="quiz-question">Q1: What happens if sequential roll numbers (1001, 1002, 1003...) are inserted into an unaugmented BST?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">The tree balances itself automatically into height O(log N).</button>
+            <button class="quiz-option" data-correct="true">The tree degenerates into a right-skewed single-file linked list with height H = N.</button>
+            <button class="quiz-option" data-correct="false">The tree throws a duplicate key exception.</button>
+            <button class="quiz-option" data-correct="false">In-order traversal fails and stops printing.</button>
+          </div>
+          <div class="quiz-feedback" data-explanation="Sequential keys always branch right because each roll is greater than the previous root. This collapses fast logarithmic search into a slow linear crawl!"></div>
+        </div>
+
+        <!-- Quiz Question 2 -->
+        <div class="quiz-card">
+          <div class="quiz-question">Q2: When a student with TWO children drops out (Case 3), who takes their place in the tree?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">The In-Order Successor (the smallest roll number in their right branch).</button>
+            <button class="quiz-option" data-correct="false">Any random student currently seated in the left branch.</button>
+            <button class="quiz-option" data-correct="false">The root of the entire tree.</button>
+            <button class="quiz-option" data-correct="false">The student with the highest GPA.</button>
+          </div>
+          <div class="quiz-feedback" data-explanation="The in-order successor is guaranteed to be bigger than all left students and smaller than all remaining right students, keeping the entire room in flawless BST order!"></div>
+        </div>
+
+        <!-- Quiz Question 3 -->
+        <div class="quiz-card">
+          <div class="quiz-question">Q3: Why is a Hash Table NOT recommended when ascending order display is a primary requirement?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Hash tables cannot store floating-point student marks.</button>
+            <button class="quiz-option" data-correct="true">Hash functions deliberately scramble key positions, requiring an expensive O(N log N) sorting step every time.</button>
+            <button class="quiz-option" data-correct="false">Hash tables are always slower than BSTs for point search.</button>
+            <button class="quiz-option" data-correct="false">Hash tables cannot handle student deletions.</button>
+          </div>
+          <div class="quiz-feedback" data-explanation="Hash tables trade away all sense of order for fast lookups. Generating an ordered graduation roster requires dumping every record and sorting from scratch!"></div>
+        </div>
+
+        <!-- Quiz Question 4 -->
+        <div class="quiz-card">
+          <div class="quiz-question">Q4: Why does In-Order traversal (Left &rarr; Root &rarr; Right) naturally print in ascending order?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">Because the BST invariant guarantees all smaller keys are in the left subtree, and all larger keys are in the right subtree.</button>
+            <button class="quiz-option" data-correct="false">Because it runs quicksort behind the scenes.</button>
+            <button class="quiz-option" data-correct="false">Because the nodes are physically arranged as a flat array in memory.</button>
+            <button class="quiz-option" data-correct="false">Because it only visits the leaf nodes.</button>
+          </div>
+          <div class="quiz-feedback" data-explanation="By visiting all smaller left keys first, then the current node, then all larger right keys, sorted order is a natural mathematical consequence!"></div>
+        </div>
+
+        <!-- Quiz Question 5 -->
+        <div class="quiz-card">
+          <div class="quiz-question">Q5: When does a self-balancing AVL tree trigger a rotation?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">After every single insertion or deletion.</button>
+            <button class="quiz-option" data-correct="true">When the Balance Factor of any ancestor node reaches +2 or -2.</button>
+            <button class="quiz-option" data-correct="false">Only when a duplicate roll number is entered.</button>
+            <button class="quiz-option" data-correct="false">When the tree contains more than 100 students.</button>
+          </div>
+          <div class="quiz-feedback" data-explanation="AVL trees tolerate a height difference of ±1. The moment the imbalance reaches ±2, a local rotation restores balance in O(1) time."></div>
+        </div>
+
+        <!-- Quiz Question 6 -->
+        <div class="quiz-card">
+          <div class="quiz-question">Q6: What is the time complexity to retrieve all students with roll numbers between 1020 and 1080?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">O(log N + K) in a balanced BST, where K is the number of matching students found.</button>
+            <button class="quiz-option" data-correct="false">O(N log N) because the range must be sorted.</button>
+            <button class="quiz-option" data-correct="false">O(1) in all data structures.</button>
+            <button class="quiz-option" data-correct="false">O(N²) because both endpoints must be searched.</button>
+          </div>
+          <div class="quiz-feedback" data-explanation="A balanced BST prunes entire subtrees outside [1020, 1080], taking O(log N) to find the start and O(K) steps to stream the matches!"></div>
+        </div>
+      </article>
+
+      <!-- 9. Viva Question Bank Accordion -->
+      <article id="viva-bank" class="learn-section">
+        <h2>
+          <span>9. Master Viva Exam Question Bank</span>
+          <span class="badge badge-success">High-Yield Prep</span>
+        </h2>
+        
+        <div class="accordion-item is-open">
+          <div class="accordion-trigger">
+            <span>Q1. Why is a BST preferred over an array or linked list for university records?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-panel">
+            An unsorted array or list takes <em>O(N)</em> time for search. A sorted array supports <em>O(log N)</em> binary search, but insertion and deletion take <em>O(N)</em> due to memory shifting. A balanced BST achieves the best of both worlds: <em>O(log N)</em> search, insert, and delete, while naturally supporting sorted order.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-trigger">
+            <span>Q2. Can the In-Order Predecessor be used instead of the Successor for Case 3 deletion?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-panel">
+            Yes. The in-order predecessor is the maximum node in the left subtree (rightmost node of <code>node.left</code>). It is larger than all other nodes in the left subtree and smaller than all nodes in the right subtree. The logic is completely symmetric.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-trigger">
+            <span>Q3. How does an AVL tree guarantee logarithmic height on sequential inputs?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-panel">
+            An AVL tree monitors the Balance Factor <code>BF = Height(Left) - Height(Right)</code>. If any insertion causes <code>|BF| &gt; 1</code>, it executes local constant-time rotations (LL, RR, LR, RL), strictly bounding the tree height to <em>H &lt; 1.44 log₂(N + 2)</em>.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-trigger">
+            <span>Q4. What is the space complexity of In-Order Traversal?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-panel">
+            The auxiliary memory space is governed by the recursion call stack depth, which is <strong>O(H)</strong> where $H$ is the tree height. In a balanced tree, space is <strong>O(log N)</strong>; in a skewed tree, it is <strong>O(N)</strong>.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-trigger">
+            <span>Q5. What is the worst-case scenario for a Hash Table, and how does it compare to a skewed BST?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-panel">
+            If all keys hash to the same bucket (catastrophic collision), the hash table chain degenerates into an <em>O(N)</em> linked list. Similarly, an unaugmented BST degenerates into an <em>O(N)</em> linked list when roll numbers are inserted sequentially. Both collapse from their ideal performance to a linear crawl, which is why AVL self-balancing or cryptographic hash functions with dynamic resizing are required.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-trigger">
+            <span>Q6. Why is an AVL tree preferred over a standard BST in a real university database?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-panel">
+            Because student admissions naturally generate batches of sequential roll numbers (e.g., 2024001, 2024002, 2024003...). A standard BST will immediately skew into a linked list of height $N$. An AVL tree detects the height imbalance after every insertion and performs $O(1)$ rotations, guaranteeing $O(\log N)$ search, insert, and delete regardless of input order.
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/learnPage.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* Modernized CSS Design Tokens for University BST Student Record Visualizer */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Default: Modern Academic Dark Studio Theme */
+  --bg: #0A0E17;
+  --bg-gradient: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.18), transparent 70%), #0A0E17;
+  --surface: rgba(17, 24, 39, 0.85);
+  --surface-raised: rgba(30, 41, 59, 0.75);
+  --surface-overlay: rgba(10, 14, 23, 0.92);
+  --text: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --muted: #94A3B8;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-focus: #818CF8;
+
+  /* Brand Accents */
+  --accent: #6366F1;
+  --accent-hover: #4F46E5;
+  --accent-light: rgba(99, 102, 241, 0.16);
+  --accent-glow: rgba(99, 102, 241, 0.35);
+
+  --error: #EF4444;
+  --error-bg: rgba(239, 68, 68, 0.15);
+  --error-border: rgba(239, 68, 68, 0.4);
+
+  --warning: #F59E0B;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --warning-border: rgba(245, 158, 11, 0.4);
+
+  --success: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --success-border: rgba(16, 185, 129, 0.4);
+
+  /* Tree Node State Palette (WCAG 2.1 AA Compliant) */
+  --node-default-bg: #131B2A;
+  --node-default-border: #334155;
+  --node-default-text: #F8FAFC;
+
+  --node-compare-bg: rgba(245, 158, 11, 0.22);
+  --node-compare-border: #F59E0B;
+  --node-compare-badge: #FEF08A;
+
+  --node-match-bg: rgba(16, 185, 129, 0.22);
+  --node-match-border: #10B981;
+  --node-match-badge: #A7F3D0;
+
+  --node-target-bg: rgba(239, 68, 68, 0.22);
+  --node-target-border: #EF4444;
+  --node-target-badge: #FECACA;
+
+  --node-successor-bg: rgba(6, 182, 212, 0.22);
+  --node-successor-border: #06B6D4;
+  --node-successor-badge: #CFFAFE;
+
+  --node-rotate-bg: rgba(168, 85, 247, 0.25);
+  --node-rotate-border: #A855F7;
+  --node-rotate-badge: #F3E8FF;
+
+  --node-traversed-bg: rgba(99, 102, 241, 0.25);
+  --node-traversed-border: #818CF8;
+
+  /* Tree Branch Connectors */
+  --branch-color: #475569;
+  --branch-active: #F59E0B;
+  --branch-success: #10B981;
+  --branch-relink: #A855F7;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', "SF Mono", Menlo, Consolas, monospace;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 40px -6px rgba(0, 0, 0, 0.65), 0 4px 14px -2px rgba(0, 0, 0, 0.4);
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Override */
+[data-theme="light"] {
+  --bg: #F8FAFC;
+  --bg-gradient: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.1), transparent 70%), #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-raised: #F1F5F9;
+  --surface-overlay: rgba(255, 255, 255, 0.9);
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --muted: #64748B;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-focus: #6366F1;
+
+  --node-default-bg: #FFFFFF;
+  --node-default-border: #94A3B8;
+  --node-default-text: #0F172A;
+
+  --node-compare-bg: #FEF3C7;
+  --node-compare-border: #D97706;
+  --node-compare-badge: #78350F;
+
+  --node-match-bg: #D1FAE5;
+  --node-match-border: #059669;
+  --node-match-badge: #064E3B;
+
+  --node-target-bg: #FEE2E2;
+  --node-target-border: #DC2626;
+  --node-target-badge: #7F1D1D;
+
+  --node-successor-bg: #CFFAFE;
+  --node-successor-border: #0891B2;
+  --node-successor-badge: #164E63;
+
+  --node-rotate-bg: #EDE9FE;
+  --node-rotate-border: #7C3AED;
+  --node-rotate-badge: #4C1D95;
+
+  --node-traversed-bg: #E0E7FF;
+  --node-traversed-border: #4F46E5;
+
+  --branch-color: #94A3B8;
+  --branch-active: #D97706;
+  --branch-success: #059669;
+  --branch-relink: #7C3AED;
+}

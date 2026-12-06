@@ -1,0 +1,21 @@
+{
+  "name": "dsa-bst-student-record-visualizer",
+  "version": "1.0.0",
+  "description": "Academic University Student Record Management System Visualizer using Binary Search Trees (BST), AVL Trees, and Hash Tables",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "binary-search-tree",
+    "bst",
+    "avl-tree",
+    "hash-table",
+    "student-records",
+    "dsa",
+    "data-structures",
+    "visualizer"
+  ],
+  "author": "",
+  "license": "MIT"
+}
